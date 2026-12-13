@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RabStore | Dynamic JS and REST API Client</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>RabStore</h1>
+    <button id="cart-toggle" class="btn ghost" type="button" aria-expanded="false" aria-controls="cart-panel">
+      Cart (<span id="cart-count">0</span>)
+    </button>
+  </header>
+
+  <div id="error-banner" class="banner" role="alert" hidden>
+    <span id="error-message"></span>
+    <button id="retry" class="btn small" type="button">Retry</button>
+  </div>
+
+  <aside id="cart-panel" class="cart" aria-label="Shopping cart" hidden>
+    <h2>Your cart</h2>
+    <ul id="cart-list"></ul>
+    <p>Total: <strong id="cart-total">$0.00</strong></p>
+    <button id="clear-cart" class="btn ghost small" type="button">Clear cart</button>
+  </aside>
+
+  <main>
+    <section class="controls" aria-label="Search and sort">
+      <div>
+        <label for="search">Search products</label>
+        <input id="search" type="search" placeholder="Type to filter..." autocomplete="off">
+      </div>
+      <div>
+        <label for="sort">Sort by</label>
+        <select id="sort">
+          <option value="default">Default</option>
+          <option value="price-asc">Price: low to high</option>
+          <option value="price-desc">Price: high to low</option>
+          <option value="rating">Top rated</option>
+          <option value="name">Name A-Z</option>
+        </select>
+      </div>
+    </section>
+
+    <div id="tabs" class="tabs" role="tablist" aria-label="Categories"></div>
+    <p id="status" class="muted" aria-live="polite"></p>
+    <ul id="grid" class="grid"></ul>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
