@@ -178,5 +178,18 @@ async function loadProducts({ force = false } = {}) {
 let debounce;
 els.search.addEventListener('input', () => {
   clearTimeout(debounce);
-  debounce = setTimeout(() => { state.query = els.search.value;
-                               
+  debounce = setTimeout(() => { state.query = els.search.value; renderGrid(); }, 200);
+});
+els.sort.addEventListener('change', () => { state.sort = els.sort.value; persistPrefs(); renderGrid(); });
+els.retry.addEventListener('click', () => loadProducts({ force: true }));
+els.cartToggle.addEventListener('click', () => {
+  const open = els.cartPanel.hidden;
+  els.cartPanel.hidden = !open;
+  els.cartToggle.setAttribute('aria-expanded', String(open));
+});
+els.clearCart.addEventListener('click', () => { state.cart = []; save(CART_KEY, state.cart); renderCart(); });
+
+/* ---------- init ---------- */
+els.sort.value = state.sort;
+renderCart();
+loadProducts();
